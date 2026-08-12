@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Test 3 — Newsletter Checkbox Only | TC-AI Test Suite</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; padding: 40px; }
+    .form-box { max-width: 400px; margin: 0 auto; background: #1e293b; border: 1px solid #334155; padding: 30px; border-radius: 16px; }
+    input[type="email"] { width: 100%; padding: 10px; margin: 8px 0 16px; border-radius: 8px; border: 1px solid #334155; background: #0f172a; color: white; box-sizing: border-box; }
+    .checkbox-row { display: flex; align-items: center; gap: 8px; margin-bottom: 20px; font-size: 13px; color: #cbd5e1; }
+    .btn { width: 100%; padding: 12px; background: #2563eb; color: white; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="form-box">
+    <h2>Subscribe to Newsletter</h2>
+    <p style="font-size:12px; color:#94a3b8; margin-bottom:16px;">Test 3: Contains "Remember me" and "Send promotional emails" checkboxes. Expected outcome: Suppressed / No main agreement trigger.</p>
+
+    <label>Email Address</label>
+    <input type="email" placeholder="user@example.com" />
+
+    <div class="checkbox-row">
+      <input type="checkbox" id="newsCb" />
+      <label for="newsCb">Send me marketing emails and weekly news updates.</label>
+    </div>
+
+    <div class="checkbox-row">
+      <input type="checkbox" id="remCb" />
+      <label for="remCb">Remember me on this browser.</label>
+    </div>
+
+    <button class="btn">Join Newsletter</button>
+  </div>
+</body>
+</html>

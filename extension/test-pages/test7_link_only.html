@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Test 7 — Agreement Link Only | TC-AI Test Suite</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; padding: 40px; }
+    .form-box { max-width: 400px; margin: 0 auto; background: #1e293b; border: 1px solid #334155; padding: 30px; border-radius: 16px; }
+    .btn { width: 100%; padding: 12px; background: #2563eb; color: white; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; }
+    a { color: #38bdf8; }
+  </style>
+</head>
+<body>
+  <div class="form-box">
+    <h2>Sign Up for Free</h2>
+    <p style="font-size:12px; color:#94a3b8; margin-bottom:16px;">Test 7: No checkbox, but text states: "By continuing you agree to our Terms". Expected outcome: TC-AI detects link & offers analysis.</p>
+
+    <p style="font-size:13px; color:#cbd5e1; margin-bottom:20px;">
+      By clicking Continue, you agree to our <a href="test1_registration.html">Terms & Conditions</a> and <a href="#">Privacy Policy</a>.
+    </p>
+
+    <button class="btn">Continue</button>
+  </div>
+</body>
+</html>

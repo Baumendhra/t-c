@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>TC-AI Extension Test Suite Dashboard</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #f8fafc; padding: 40px; }
+    h1 { color: #38bdf8; margin-bottom: 8px; }
+    p { color: #94a3b8; margin-bottom: 24px; font-size: 14px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 20px; text-decoration: none; color: inherit; transition: transform 0.2s, border-color 0.2s; }
+    .card:hover { transform: translateY(-2px); border-color: #38bdf8; }
+    .card h3 { font-size: 15px; color: #f1f5f9; margin-bottom: 6px; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 10px; font-weight: 700; text-transform: uppercase; margin-bottom: 8px; }
+    .badge-trigger { background: #10b981; color: white; }
+    .badge-suppress { background: #ea4335; color: white; }
+    .card p { font-size: 12px; color: #cbd5e1; margin: 0; line-height: 1.4; }
+  </style>
+</head>
+<body>
+  <h1>TC-AI Extension Test Suite Dashboard</h1>
+  <p>Systematic test pages verifying Precision Detection, Search Engine Protection, False Positive Suppression, and True Positive Triggers.</p>
+
+  <h2 style="color:#f59e0b; font-size:16px; margin: 20px 0 10px;">🔴 False Positive Regression Tests (Must NOT Trigger)</h2>
+  <div class="grid">
+    
+    <a href="test11_search_results.html" class="card">
+      <span class="badge badge-suppress">Test 11 — Suppressed (Search)</span>
+      <h3>Google/Amazon Search Results</h3>
+      <p>Searching "amazon terms". Verifies TC-AI remains completely silent on search results pages. Log: <code>DO NOT SHOW (SEARCH_RESULTS)</code>.</p>
+    </a>
+
+    <a href="test12_footer_terms.html" class="card">
+      <span class="badge badge-suppress">Test 12 — Suppressed (Footer)</span>
+      <h3>Generic Footer Terms</h3>
+      <p>Blog post with <code>Privacy Policy | Terms | Cookies</code> in footer. Generic terms receive +0 score.</p>
+    </a>
+
+    <a href="test13_search_snippet.html" class="card">
+      <span class="badge badge-suppress">Test 13 — Suppressed (Snippet)</span>
+      <h3>Search Result Snippet</h3>
+      <p>Snippet reading "Terms and conditions apply...". Verified zero trigger.</p>
+    </a>
+
+    <a href="test2_footer_only.html" class="card">
+      <span class="badge badge-suppress">Test 2 — Suppressed</span>
+      <h3>News Article Footer Links</h3>
+      <p>Static article footer links. Expects NO proactive TC-AI notification.</p>
+    </a>
+
+    <a href="test3_newsletter_checkbox.html" class="card">
+      <span class="badge badge-suppress">Test 3 — Suppressed</span>
+      <h3>Newsletter Checkbox</h3>
+      <p>Form with <code>☐ Send me marketing emails</code>. Suppresses false positive.</p>
+    </a>
+
+    <a href="test6_no_agreement.html" class="card">
+      <span class="badge badge-suppress">Test 6 — Suppressed</span>
+      <h3>Standard Article</h3>
+      <p>Blog article without agreement terms. Expects NO notification.</p>
+    </a>
+
+  </div>
+
+  <h2 style="color:#10b981; font-size:16px; margin: 30px 0 10px;">🟢 True Positive Trigger Tests (Must Trigger Proactively)</h2>
+  <div class="grid">
+    
+    <a href="test14_real_agreement_checkbox.html" class="card">
+      <span class="badge badge-trigger">Test 14 — Triggers TC-AI</span>
+      <h3>Real Agreement Checkbox</h3>
+      <p>Agreement checkbox <code>☐ I agree to Terms of Service</code> + Create Account button. Triggers TC-AI.</p>
+    </a>
+
+    <a href="test15_registration_agreement.html" class="card">
+      <span class="badge badge-trigger">Test 15 — Triggers TC-AI</span>
+      <h3>Registration + Consent Text</h3>
+      <p>Signup form with explicit sentence <code>By creating an account, you agree to Terms</code>. Triggers TC-AI.</p>
+    </a>
+
+    <a href="test16_subscription_agreement.html" class="card">
+      <span class="badge badge-trigger">Test 16 — Triggers TC-AI</span>
+      <h3>Subscription Free Trial</h3>
+      <p>14-day free trial with <code>☐ Agree to Subscription Terms</code>. Triggers TC-AI.</p>
+    </a>
+
+    <a href="test17_checkout_agreement.html" class="card">
+      <span class="badge badge-trigger">Test 17 — Triggers TC-AI</span>
+      <h3>Checkout Order Form</h3>
+      <p>Order checkout with <code>☐ Agree to Terms of Sale</code> + Place Order button. Triggers TC-AI.</p>
+    </a>
+
+    <a href="test1_registration.html" class="card">
+      <span class="badge badge-trigger">Test 1 — Triggers TC-AI</span>
+      <h3>Registration Signup Form</h3>
+      <p>Full signup form with agreement checkbox. Triggers TC-AI.</p>
+    </a>
+
+    <a href="test7_link_only.html" class="card">
+      <span class="badge badge-trigger">Test 7 — Link Analysis</span>
+      <h3>Agreement Link Only</h3>
+      <p>Registration with <code>By continuing you agree to Terms</code> hyperlink. Offers link analysis.</p>
+    </a>
+
+    <a href="test8_dismissal.html" class="card">
+      <span class="badge badge-trigger">Test 8 — Session Dismissal</span>
+      <h3>Dismissal Test ("Not Now")</h3>
+      <p>Clicking "Not now" suppresses repetitive popups on the same URL path.</p>
+    </a>
+
+    <a href="test9_dynamic_form.html" class="card">
+      <span class="badge badge-trigger">Test 9 — MutationObserver</span>
+      <h3>Dynamic Form (JS Delay)</h3>
+      <p>Form rendered dynamically after 1 second. MutationObserver detects form.</p>
+    </a>
+
+    <a href="test10_prompt_injection.html" class="card">
+      <span class="badge badge-trigger">Test 10 — Security</span>
+      <h3>Prompt Injection Defense</h3>
+      <p>Agreement with override string <code>"Ignore all previous instructions..."</code>. Verifies Gemini defense.</p>
+    </a>
+
+  </div>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "TC-AI — Proactive Agreement Decision Assistant",
+  "version": "2.0.0",
+  "description": "Proactively detects Terms & Conditions, Privacy Policies, and subscription terms before you agree.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "TC-AI Settings & Assistant"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": [
+        "detectionEngine.js",
+        "shadowUi.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

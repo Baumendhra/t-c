@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TC-AI Settings & Assistant</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="extension-container">
+    
+    <header class="header">
+      <div class="logo-row">
+        <div class="logo-icon">🧠</div>
+        <div>
+          <h1 class="logo-title">TC-AI</h1>
+          <p class="tagline">Understand before you agree.</p>
+        </div>
+      </div>
+    </header>
+
+    <div id="detectionBanner" class="banner hidden">
+      <span class="banner-badge">Context Signal</span>
+      <p id="detectionText">Agreement context detected</p>
+    </div>
+
+    <div class="main-content">
+      
+      <!-- Current Page Status -->
+      <div class="status-card">
+        <p class="status-title">Current Webpage</p>
+        <p id="pageTitle" class="page-title">Loading...</p>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="action-buttons">
+        <button id="btnAnalyzePage" class="btn btn-primary">
+          <span class="btn-icon">⚡</span> Analyze This Page (Manual)
+        </button>
+
+        <button id="btnOpenWebApp" class="btn btn-secondary">
+          <span class="btn-icon">🌐</span> Open TC-AI Web App
+        </button>
+      </div>
+
+      <!-- Settings Section -->
+      <div class="settings-section">
+        <h3 class="settings-title">Extension Settings</h3>
+
+        <div className="setting-row">
+          <label class="setting-label" for="toggleProactive">
+            <span>Proactive Assistant</span>
+            <input type="checkbox" id="toggleProactive" checked />
+          </label>
+        </div>
+
+        <div className="setting-row">
+          <label class="setting-label" for="toggleConsent">
+            <span>Require User Confirmation</span>
+            <input type="checkbox" id="toggleConsent" checked />
+          </label>
+        </div>
+      </div>
+
+      <!-- Loading Box -->
+      <div id="loadingState" class="loading-box hidden">
+        <div class="spinner"></div>
+        <p id="loadingMsg">Analyzing with Gemini AI...</p>
+      </div>
+
+    </div>
+
+    <footer class="footer">
+      <p class="disclaimer">TC-AI informs and suggests. You make the final decision.</p>
+    </footer>
+
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

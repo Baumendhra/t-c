@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Test 16 — Subscription + Agreement | TC-AI Test Suite</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; padding: 40px; }
+    .form-box { max-width: 450px; margin: 0 auto; background: #1e293b; border: 1px solid #334155; padding: 30px; border-radius: 16px; }
+    .btn { width: 100%; padding: 14px; background: #10b981; color: white; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; }
+    a { color: #38bdf8; }
+    .badge { background: #10b981; color: white; padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 700; display: inline-block; margin-bottom: 16px; }
+  </style>
+</head>
+<body>
+  <div class="form-box">
+    <span class="badge">Test 16 — Subscription + Agreement (TRUE POSITIVE)</span>
+    <h2>Start 14-Day Free Trial</h2>
+    <p style="font-size:18px; font-weight:700; color:#38bdf8; margin:10px 0;">$99 / year auto-renewing</p>
+
+    <div style="display:flex; gap:8px; font-size:13px; color:#cbd5e1; margin:20px 0;">
+      <input type="checkbox" id="subTermsCb" />
+      <label for="subTermsCb">I agree to the <a href="#">Subscription Terms</a> and auto-renewal policy.</label>
+    </div>
+
+    <button class="btn">Start Trial</button>
+    <p style="font-size:11px; color:#94a3b8; margin-top:12px;">Expected outcome: YES — Proactive TC-AI notification appears.</p>
+  </div>
+</body>
+</html>
